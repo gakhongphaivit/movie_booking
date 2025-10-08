@@ -3,14 +3,18 @@ import {
   PrimaryGeneratedColumn,
   Column,
   ManyToOne,
-  OneToMany,
-  JoinColumn,
+  ManyToMany,
+  JoinTable,
   CreateDateColumn,
+  UpdateDateColumn,
 } from 'typeorm';
-import { Showtime } from 'src/module/showtimes/entities/showtime.entity';
-import { BookingSeat } from './booking-seat.entity';
-import { Payment } from 'src/module/payments/entities/payment.entity';
-import { User } from 'src/module/users/entities/user.entity';
+import { User } from '../../users/entities/user.entity';
+import { Showtime } from '../../showtimes/entities/showtime.entity';
+import { Seat } from '../../seats/entities/seat.entity';
+import { BookingStatus } from 'src/module/bookings/entities/booking-status.enum';
+import { Payment } from 'src/module/payments/entities/payment.entity'; 
+import { OneToMany } from 'typeorm';
+
 
 @Entity('bookings')
 export class Booking {
@@ -18,28 +22,32 @@ export class Booking {
   id: number;
 
   @ManyToOne(() => User, (user) => user.bookings, { eager: true })
-  @JoinColumn({ name: 'user_id' })
   user: User;
 
   @ManyToOne(() => Showtime, (showtime) => showtime.bookings, { eager: true })
-  @JoinColumn({ name: 'showtime_id' })
   showtime: Showtime;
 
-  @OneToMany(() => BookingSeat, (seat) => seat.booking, { cascade: true, eager: true })
-  seats: BookingSeat[];
+  @ManyToMany(() => Seat, { eager: true })
+  @JoinTable()
+  seats: Seat[];
 
-  @OneToMany(() => Payment, payment => payment.booking)
-  payments: Payment[];
+  @Column({ type: 'decimal', precision: 10, scale: 2 })
+  totalPrice: number;
 
-  @Column({ type: 'int', default: 1 })
-  total_seat: number;
+  @Column({
+    type: 'enum',
+    enum: BookingStatus,
+    default: BookingStatus.PENDING,
+  })
+  status: BookingStatus;
 
-  @Column({ type: 'double', default: 0 })
-  total_price_movie: number;
-
-  @Column({ type: 'enum', enum: ['PENDING', 'BOOKED', 'CANCELLED'], default: 'PENDING' })
-  status: 'PENDING' | 'BOOKED' | 'CANCELLED';
-
-  @CreateDateColumn({ name: 'created_at' })
+  @CreateDateColumn({ type: 'timestamp' })
   created_at: Date;
+
+  @UpdateDateColumn({ type: 'timestamp' })
+  updated_at: Date;
+
+  @OneToMany(() => Payment, (payment) => payment.booking)
+payments: Payment[];
+
 }

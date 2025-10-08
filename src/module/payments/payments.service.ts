@@ -3,6 +3,8 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Payment } from './entities/payment.entity';
 import { Booking } from '../bookings/entities/booking.entity';
+import { BookingStatus } from '../bookings/entities/booking-status.enum';
+
 
 @Injectable()
 export class PaymentsService {
@@ -33,7 +35,7 @@ export class PaymentsService {
     await this.repo.save(p);
 
     if (success) {
-      p.booking.status = 'BOOKED';
+      p.booking.status = BookingStatus.BOOKED;
       await this.bookingRepo.save(p.booking);
     }
     return p;

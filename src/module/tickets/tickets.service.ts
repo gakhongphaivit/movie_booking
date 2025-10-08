@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Booking } from 'src/module/bookings/entities/booking.entity';
 import { Payment } from 'src/module/payments/entities/payment.entity';
+import { BookingStatus } from '../bookings/entities/booking-status.enum';
 
 @Injectable()
 export class TicketsService {
@@ -41,7 +42,7 @@ export class TicketsService {
       throw new BadRequestException('Cannot cancel after showtime started');
     }
 
-    booking.status = 'CANCELLED';
+    booking.status = BookingStatus.CANCELLED ;
     await this.bookingRepo.save(booking);
     return { message: 'Booking cancelled' };
   }

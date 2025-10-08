@@ -7,6 +7,7 @@ import {
   JoinColumn, } from 'typeorm';
 import { Booking } from 'src/module/bookings/entities/booking.entity';
 import { Movie } from 'src/module/movies/entities/movie.entity';
+import { Seat } from 'src/module/seats/entities/seat.entity';
 
 
 @Entity('showtimes')
@@ -38,5 +39,9 @@ export class Showtime {
   @ManyToOne(() => Movie, (movie) => movie.showtimes, { eager: false })
   @JoinColumn({ name: 'movie_id' })
   movie: Movie;
+
+  @OneToMany(() => Seat, (seat) => seat.showtime)
+  seats: Seat[];
+
 
 }
