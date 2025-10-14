@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, OneToMany, JoinColumn, ManyToMany } from 'typeorm';
-import { Showtime } from 'src/module/showtimes/entities/showtime.entity';
-import { Booking } from 'src/module/bookings/entities/booking.entity';
+import { Showtime } from 'src/modules/showtimes/entities/showtime.entity';
+import { Booking } from 'src/modules/bookings/entities/booking.entity';
 
 export enum SeatType {
   NORMAL = 'NORMAL',

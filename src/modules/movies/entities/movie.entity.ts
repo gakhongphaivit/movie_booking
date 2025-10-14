@@ -1,5 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
-import { Showtime } from 'src/module/showtimes/entities/showtime.entity'; 
+import { Showtime } from 'src/modules/showtimes/entities/showtime.entity'; 
 
 @Entity('movies')
 export class Movie {

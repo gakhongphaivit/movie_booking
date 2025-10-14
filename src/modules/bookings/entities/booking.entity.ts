@@ -11,8 +11,8 @@ import {
 import { User } from '../../users/entities/user.entity';
 import { Showtime } from '../../showtimes/entities/showtime.entity';
 import { Seat } from '../../seats/entities/seat.entity';
-import { BookingStatus } from 'src/module/bookings/entities/booking-status.enum';
-import { Payment } from 'src/module/payments/entities/payment.entity'; 
+import { BookingStatus } from 'src/modules/bookings/entities/booking-status.enum';
+import { Payment } from 'src/modules/payments/entities/payment.entity'; 
 import { OneToMany } from 'typeorm';
 
 

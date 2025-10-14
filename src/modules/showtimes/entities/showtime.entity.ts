@@ -5,9 +5,9 @@ import {
   ManyToOne,
   OneToMany,
   JoinColumn, } from 'typeorm';
-import { Booking } from 'src/module/bookings/entities/booking.entity';
-import { Movie } from 'src/module/movies/entities/movie.entity';
-import { Seat } from 'src/module/seats/entities/seat.entity';
+import { Booking } from 'src/modules/bookings/entities/booking.entity';
+import { Movie } from 'src/modules/movies/entities/movie.entity';
+import { Seat } from 'src/modules/seats/entities/seat.entity';
 
 
 @Entity('showtimes')

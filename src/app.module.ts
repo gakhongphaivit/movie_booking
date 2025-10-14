@@ -3,19 +3,19 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 //import { ConfigModule } from '@nestjs/config';
 
 // Các module chính của hệ thống
-import { MoviesModule } from './module/movies/movies.module'
-import { ShowtimesModule } from './module/showtimes/showtimes.module';
-import { BookingsModule } from './module/bookings/bookings.module';
-import { PaymentsModule } from './module/payments/payments.module';
-import { TicketsModule } from './module/tickets/tickets.module'; 
+import { MoviesModule } from './modules/movies/movies.module'
+import { ShowtimesModule } from './modules/showtimes/showtimes.module';
+import { BookingsModule } from './modules/bookings/bookings.module';
+import { PaymentsModule } from './modules/payments/payments.module';
+import { TicketsModule } from './modules/tickets/tickets.module'; 
 //import { UsersModule } from './modules/users/users.module'; 
-import { TicketPricesModule } from './module/ticket-prices/ticket-prices.module';
-import { User } from './module/users/entities/user.entity';
-import { Booking } from './module/bookings/entities/booking.entity';
-import { Movie } from './module/movies/entities/movie.entity';
-import { SeatsModule } from './module/seats/seats.module';
-import { TicketPrice } from './module/ticket-prices/entities/ticket-price.entity';
-import { Seat } from './module/seats/entities/seat.entity';
+import { TicketPricesModule } from './modules/ticket-prices/ticket-prices.module';
+import { User } from './modules/users/entities/user.entity';
+import { Booking } from './modules/bookings/entities/booking.entity';
+import { Movie } from './modules/movies/entities/movie.entity';
+import { SeatsModule } from './modules/seats/seats.module';
+import { TicketPrice } from './modules/ticket-prices/entities/ticket-price.entity';
+import { Seat } from './modules/seats/entities/seat.entity';
 
 
 @Module({

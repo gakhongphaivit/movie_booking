@@ -1,5 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, CreateDateColumn, JoinColumn } from 'typeorm';
-import { Booking } from 'src/module/bookings/entities/booking.entity';
+import { Booking } from 'src/modules/bookings/entities/booking.entity';
 
 @Entity('payments')
 export class Payment {

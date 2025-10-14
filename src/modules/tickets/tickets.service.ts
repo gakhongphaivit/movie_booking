@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Booking } from 'src/module/bookings/entities/booking.entity';
-import { Payment } from 'src/module/payments/entities/payment.entity';
+import { Booking } from 'src/modules/bookings/entities/booking.entity';
+import { Payment } from 'src/modules/payments/entities/payment.entity';
 import { BookingStatus } from '../bookings/entities/booking-status.enum';
 
 @Injectable()
