@@ -24,4 +24,8 @@ export class TicketPricesService {
     const ticket = await this.ticketPriceRepository.findOne({ where });
     return ticket ? Number(ticket.price) : null;
   }
+  async create(data: Partial<TicketPrice>): Promise<TicketPrice> {
+  const newTicket = this.ticketPriceRepository.create(data);
+  return this.ticketPriceRepository.save(newTicket);
+  }
 }

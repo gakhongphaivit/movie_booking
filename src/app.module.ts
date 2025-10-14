@@ -13,13 +13,16 @@ import { TicketPricesModule } from './module/ticket-prices/ticket-prices.module'
 import { User } from './module/users/entities/user.entity';
 import { Booking } from './module/bookings/entities/booking.entity';
 import { Movie } from './module/movies/entities/movie.entity';
+import { SeatsModule } from './module/seats/seats.module';
+import { TicketPrice } from './module/ticket-prices/entities/ticket-price.entity';
+import { Seat } from './module/seats/entities/seat.entity';
 
 
 @Module({
   imports: [
     TypeOrmModule.forRoot({
       type: 'mysql',
-      entities: [User, Booking, Movie],
+      entities: [User, Booking, Movie, TicketPrice, Seat],
       host: process.env.DB_HOST || 'localhost',
       port: Number(process.env.DB_PORT || 3306),
       username: process.env.DB_USER || 'root',
@@ -35,6 +38,7 @@ import { Movie } from './module/movies/entities/movie.entity';
     PaymentsModule,
     TicketsModule,
     TicketPricesModule,
+    SeatsModule,
   ],
 })
 export class AppModule {}

@@ -16,11 +16,17 @@ export class BookingsController {
 
   @Get('my-tickets')
   getMyTickets(@Req() req, @Query() filter: FilterBookingDto) {
-    return this.bookingsService.findAll(req.user.id, filter);
+    return this.bookingsService.findAll(1, filter);
   }
 
   @Patch('cancel')
   cancel(@Req() req, @Body() dto: CancelBookingDto) {
     return this.bookingsService.cancelBooking(req.user.id, dto);
   }
+
+  @Get()
+  getAll() {
+  return this.bookingsService.getAllBookings();
+}
+
 }

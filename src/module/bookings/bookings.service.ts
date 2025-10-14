@@ -127,4 +127,12 @@ export class BookingsService {
 
     return { message: 'Hủy vé thành công', booking };
   }
+
+  // ✅ Lấy tất cả vé (dành cho admin hoặc kiểm tra)
+  async getAllBookings() {
+    return this.bookingRepo.find({
+    relations: ['user', 'showtime', 'seats'],
+    order: { created_at: 'DESC' },
+  });
+  }
 }
