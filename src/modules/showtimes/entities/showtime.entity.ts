@@ -9,7 +9,6 @@ import { Booking } from 'src/modules/bookings/entities/booking.entity';
 import { Movie } from 'src/modules/movies/entities/movie.entity';
 import { Seat } from 'src/modules/seats/entities/seat.entity';
 
-
 @Entity('showtimes')
 export class Showtime {
   @PrimaryGeneratedColumn()
@@ -42,6 +41,4 @@ export class Showtime {
 
   @OneToMany(() => Seat, (seat) => seat.showtime)
   seats: Seat[];
-
-
 }

@@ -18,4 +18,26 @@ export class SeatsService {
     const seat = this.seatRepository.create(seatData);
     return this.seatRepository.save(seat);
   }
+
+  async findOne(id: number): Promise<Seat> {
+    const seat = await this.seatRepository.findOne({ 
+      where: { id },
+      relations: ['showtime', 'bookings']
+    });
+    if (!seat) {
+      throw new Error('Seat not found');
+    }
+    return seat;
+  }
+
+  async update(id: number, seatData: Partial<Seat>): Promise<Seat> {
+    const seat = await this.findOne(id);
+    Object.assign(seat, seatData);
+    return this.seatRepository.save(seat);
+  }
+
+  async remove(id: number): Promise<void> {
+    const seat = await this.findOne(id);
+    await this.seatRepository.remove(seat);
+  }
 }

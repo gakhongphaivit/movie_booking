@@ -13,7 +13,7 @@ export class PaymentsService {
     @InjectRepository(Booking) private bookingRepo: Repository<Booking>,
   ) {}
 
-  async createPayment(bookingId: number, method: string, amount: number) {
+  async createPayment(bookingId: number, method: 'VIETQR' | 'VNPAY' | 'VIETTEL_PAY' | 'PAYPAL', amount: number) {
     const booking = await this.bookingRepo.findOne({ where: { id: bookingId } });
     if (!booking) throw new NotFoundException('Booking not found');
 
@@ -39,5 +39,14 @@ export class PaymentsService {
       await this.bookingRepo.save(p.booking);
     }
     return p;
+  }
+
+  async getPayment(id: number) {
+    const payment = await this.repo.findOne({ 
+      where: { id }, 
+      relations: ['booking', 'booking.user', 'booking.showtime', 'booking.seats'] 
+    });
+    if (!payment) throw new NotFoundException('Payment not found');
+    return payment;
   }
 }

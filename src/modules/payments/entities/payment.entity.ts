@@ -10,8 +10,13 @@ export class Payment {
   @JoinColumn({ name: 'booking_id' })
   booking: Booking;
 
-  @Column({ name: 'payment_method', type: 'varchar', length: 50, nullable: true })
-  payment_method: string;
+  @Column({ 
+    name: 'payment_method', 
+    type: 'enum', 
+    enum: ['VIETQR', 'VNPAY', 'VIETTEL_PAY', 'PAYPAL'],
+    nullable: true 
+  })
+  payment_method: 'VIETQR' | 'VNPAY' | 'VIETTEL_PAY' | 'PAYPAL';
 
   // keep property name payment_status if your code checks booking.payments[i].payment_status
   @Column({ name: 'payment_status', type: 'enum', enum: ['PENDING','COMPLETED','FAILED','CANCELLED'], default: 'PENDING' })

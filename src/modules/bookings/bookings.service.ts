@@ -13,6 +13,7 @@ import { CreateBookingDto } from './dto/create-booking.dto';
 import { CancelBookingDto } from './dto/cancel-booking.dto';
 import { FilterBookingDto } from './dto/filter-booking.dto';
 import { BookingStatus } from './entities/booking-status.enum';
+import { AdminFilterBookingDto } from './dto/admin-filter-booking.dto';
 
 @Injectable()
 export class BookingsService {
@@ -135,4 +136,44 @@ export class BookingsService {
     order: { created_at: 'DESC' },
   });
   }
+  
+  async findAdminBookings(filter: AdminFilterBookingDto ) {
+        const page = parseInt(filter.page || '1', 10);
+        const limit = parseInt(filter.limit || '10', 10);
+        const skip = (page - 1) * limit;
+
+        const queryBuilder = this.bookingRepo.createQueryBuilder('booking')
+            .leftJoinAndSelect('booking.user', 'user')
+            .leftJoinAndSelect('booking.showtime', 'showtime')
+            .leftJoinAndSelect('showtime.movie', 'movie')
+            .leftJoinAndSelect('booking.seats', 'seats')
+            .orderBy('booking.created_at', 'DESC');
+
+        // 1. Lọc theo trạng thái
+        if (filter.status) {
+            queryBuilder.andWhere('booking.status = :status', { status: filter.status });
+        }
+
+        // 2. Tìm kiếm (q) - Tìm kiếm theo ID booking, tên người dùng, hoặc tên phim
+        if (filter.q) {
+            const searchQuery = `%${filter.q}%`;
+            queryBuilder.andWhere(
+                '(CAST(booking.id AS CHAR) LIKE :query OR user.first_name LIKE :query OR user.last_name LIKE :query OR movie.title LIKE :query)',
+                { query: searchQuery }
+            );
+        }
+        
+        // 3. Phân trang
+        queryBuilder.skip(skip).take(limit);
+
+        const [bookings, total] = await queryBuilder.getManyAndCount();
+
+        return {
+            data: bookings,
+            total,
+            page,
+            last_page: Math.ceil(total / limit),
+        };
+    }
+  
 }
